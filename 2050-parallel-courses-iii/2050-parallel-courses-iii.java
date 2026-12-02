@@ -1,45 +1,60 @@
 class Solution {
     /**
-        1 ------>3---->4
-        2 -------^
-         \-------->6
+        1----->3
+        2------^
+         \--------->4
 
-         max(1,2)
-         
-        1--->1---->1--->1
-         \----->3--^
+        q = []
+        front = 
+  time  [1 2 5 6]
+         1 2 3 4
 
-         
+        time[nb] = max(time[nb], time[front])
+        if (indegree[nb] == 0) {
+            time[nb] += own time
+            push to queue            
+        }
+
      */
     public int minimumTime(int n, int[][] relations, int[] time) {
         Map<Integer, List<Integer>> graph = new HashMap<>();
         for (int i = 1; i <= n; i++) {
             graph.put(i, new ArrayList<>());
         }        
-        for (int[] relation : relations) {
-            graph.get(relation[0]).add(relation[1]);            
+        int[] indegree = new int[n + 1];
+        for (int[] r : relations) {
+            graph.get(r[0]).add(r[1]);
+            indegree[r[1]]++;
         }
-        int[] dp = new int[n + 1];
-        Arrays.fill(dp, -1);
-        int maxTime = 0;
-        for (int i = 1; i <= n; i++) {
-            if (dp[i] == -1) {
-                dfs(graph, i, dp, time);
-            }
-            maxTime = Math.max(maxTime, dp[i]);
-        }
-        return maxTime;
-    }
 
-    private int dfs(Map<Integer, List<Integer>> graph, int node, int[] dp, int[] time) {
-        if (dp[node] != -1) {
-            return dp[node];
+        Queue<Integer> queue = new LinkedList<>();
+
+        int[] courseTotalMonths = new int[n + 1];
+        for (int i = 1; i <= n; i++) {
+            if (indegree[i] == 0) {
+                courseTotalMonths[i] = time[i - 1];
+                queue.offer(i);
+            }
         }
+        
+        while (!queue.isEmpty()) {
+            int front = queue.poll();
+            for (int nb : graph.get(front)) {
+                courseTotalMonths[nb] = Math.max(courseTotalMonths[nb], courseTotalMonths[front]);
+                indegree[nb]--;
+                if (indegree[nb] == 0) {
+                    courseTotalMonths[nb] += time[nb - 1];
+                    queue.offer(nb);
+                }
+
+            }
+        }
+
         int maxTime = 0;
-        for (int nb : graph.get(node)) {
-            maxTime = Math.max(maxTime, dfs(graph, nb, dp, time));
+        for (int months : courseTotalMonths) {
+            maxTime = Math.max(maxTime, months);
         }
-        dp[node] = maxTime + time[node - 1];
-        return dp[node];
+
+        return maxTime;
     }
 }
