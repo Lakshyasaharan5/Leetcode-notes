@@ -30,15 +30,18 @@ class Solution {
             for (int r = 0; r <= k; r++) {
                 dist[0][0][r] = 0;
             }
-            q.offer(new int[]{0, 0, k});
+            q.offer(new int[] { 0, 0, k });
         } else {
-            q.offer(new int[]{0, 0, k - 1});
+            q.offer(new int[] { 0, 0, k - 1 });
         }
 
-        int[][] DIR = {{0,1},{1,0},{-1,0},{0,-1}};
+        int[][] DIR = { { 0, 1 }, { 1, 0 }, { -1, 0 }, { 0, -1 } };
         while (!q.isEmpty()) {
             int[] front = q.poll();
             int r = front[0], c = front[1], remaining = front[2];
+            if (r == m - 1 && c == n - 1) {
+                return dist[r][c][remaining];
+            }
             for (int[] d : DIR) {
                 int nr = r + d[0], nc = c + d[1];
                 if (nr < 0 || nc < 0 || nr >= m || nc >= n || (remaining == 0 && grid[nr][nc] == 1)) {
@@ -47,15 +50,10 @@ class Solution {
                 int n_remaining = (grid[nr][nc] == 1 ? remaining - 1 : remaining);
                 if (dist[nr][nc][n_remaining] > dist[r][c][remaining] + 1) {
                     dist[nr][nc][n_remaining] = dist[r][c][remaining] + 1;
-                    q.offer(new int[]{nr, nc, n_remaining});
-                }                
+                    q.offer(new int[] { nr, nc, n_remaining });
+                }
             }
         }
-
-        int min = Integer.MAX_VALUE;
-        for (int r = 0; r <= k; r++) {
-            min = Math.min(min, dist[m - 1][n - 1][r]);
-        }
-        return (min == Integer.MAX_VALUE ? -1 : min);
+        return -1;
     }
 }
