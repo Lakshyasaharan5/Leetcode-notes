@@ -21,7 +21,9 @@ class Solution {
                 curr += left * right
             return curr
 
-          1 2 3
+          [0 1 2 ~]
+           0 1 2 3
+
      */
     public int numTrees(int n) {
         int[] dp = new int[n + 1];
@@ -39,7 +41,7 @@ class Solution {
         if (dp[n] != -1) return dp[n];
         int curr = 0;
         for (int i = 1; i <= n; i++) {
-            curr += numTrees(i - 1) * numTrees(n - i);
+            curr += dfs(i - 1, dp) * dfs(n - i, dp);
         }
         return dp[n] = curr;
     }
