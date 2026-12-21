@@ -601,6 +601,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0003-longest-substring-without-repeating-characters](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0003-longest-substring-without-repeating-characters) |
 | [0005-longest-palindromic-substring](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0005-longest-palindromic-substring) |
 | [0006-zigzag-conversion](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0006-zigzag-conversion) |
+| [0008-string-to-integer-atoi](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0008-string-to-integer-atoi) |
 | [0012-integer-to-roman](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0012-integer-to-roman) |
 | [0014-longest-common-prefix](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0014-longest-common-prefix) |
 | [0017-letter-combinations-of-a-phone-number](https://github.com/Lakshyasaharan5/Leetcode-notes/tree/master/0017-letter-combinations-of-a-phone-number) |
