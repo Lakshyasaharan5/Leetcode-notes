@@ -65,6 +65,7 @@ class Solution {
                     break;
                 case '/':
                     st.push(st.pop() / num);
+                    break;
                 default:
                     break;
             }
@@ -73,24 +74,8 @@ class Solution {
         int res = 0;
         Iterator<Integer> it = st.iterator();
         while (it.hasNext()) {
-            // System.out.println(it.next());
             res += it.next();
-        }
-        /**        
-        1 - 4 * 2 - 5
-            i
-        stack = [1,-8,-5]
-        operator = -
-        number = 5         
-        
-        skip spaces
-        get the operator        
-        skip spaces
-        get the number
-        based on operator:
-            perform operations
-        
-     */
+        }        
         return res;
     }
 
