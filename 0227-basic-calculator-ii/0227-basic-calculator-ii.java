@@ -1,82 +1,48 @@
 class Solution {
     /**        
+        a*b + c - d - f*g/h
+                           i
 
-        1 - 4 * 2 - 5
-                     i
-        stack = [1,-8,-5]
-        operator = -
-        number = 5         
-        
-        skip spaces
-        get the operator        
-        skip spaces
-        get the number
-        based on operator:
-            perform operations
+        a/p - b*c*d - e*f*g + h
+          i
+
+        prev = 0 + a/p - bcd
+        curr = -e
+
         
      */
     public int calculate(String s) {
-        Stack<Integer> st = new Stack<>();
+        int prev = 0, curr = 0;
         int i = 0;
-
-        // skip spaces
-        while (i < s.length() && s.charAt(i) == ' ') {
-            i++;
-        }
-
-        // get first number
-        // "113"
-        // 1*100 + 1*10 + 3*1
-        // ((1*1 + 0)*10+1)*10+3
-        int num = 0;
+        while (i < s.length() && s.charAt(i) == ' ') i++; // skip spaces
         while (i < s.length() && isNum(s.charAt(i))) {
-            num = num * 10 + (s.charAt(i) - '0');
+            curr = curr * 10 + (s.charAt(i) - '0');
             i++;
         }
-        st.push(num);
-
         while (i < s.length()) {
-            while (i < s.length() && s.charAt(i) == ' ') {
-                i++;
-            }
             char op = ' ';
-            if (i < s.length()) {
-                op = s.charAt(i);
-                i++;
-            }
-            while (i < s.length() && s.charAt(i) == ' ') {
-                i++;
-            }
-            num = 0;
+            while (i < s.length() && s.charAt(i) == ' ') i++; // skip spaces
+            if (i < s.length()) op = s.charAt(i++);
+            if (op == ' ') break;
+            while (i < s.length() && s.charAt(i) == ' ') i++; // skip spaces
+            int num = 0;
             while (i < s.length() && isNum(s.charAt(i))) {
                 num = num * 10 + (s.charAt(i) - '0');
                 i++;
             }
-            if (op == ' ') break;
-            switch (op) {
-                case '-':
-                    st.push(-1 * num);
-                    break;
-                case '+':
-                    st.push(num);
-                    break;
-                case '*':
-                    st.push(st.pop() * num);
-                    break;
-                case '/':
-                    st.push(st.pop() / num);
-                    break;
-                default:
-                    break;
+            if (op == '/') {
+                curr = curr / num;
+            } else if (op == '*') {
+                curr = curr * num;
+            } else if (op == '+') {
+                prev += curr;
+                curr = num;
+            } else {
+                prev += curr;
+                curr = -1 * num;
             }
         }
-
-        int res = 0;
-        Iterator<Integer> it = st.iterator();
-        while (it.hasNext()) {
-            res += it.next();
-        }        
-        return res;
+        return prev + curr;
     }
 
     private boolean isNum(char ch) {
