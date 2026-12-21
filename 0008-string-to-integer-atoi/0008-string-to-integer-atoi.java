@@ -1,7 +1,5 @@
 class Solution {
-    public int myAtoi(String s) {
-        System.out.println("max value " + (long)Integer.MAX_VALUE);
-        System.out.println("min value " + (long)Integer.MIN_VALUE);
+    public int myAtoi(String s) {        
         int n = s.length();
         int i = 0;
         while (i < n && s.charAt(i) == ' ')
@@ -32,13 +30,7 @@ class Solution {
                 return Integer.MAX_VALUE;
             }
         }
-        if (isNeg) res *= -1;
-        if (res < (long)Integer.MIN_VALUE) {
-            return Integer.MIN_VALUE;
-        }
-        if (res > Integer.MAX_VALUE) {
-            return Integer.MAX_VALUE;
-        }
+        if (isNeg) res *= -1;        
         return (int)res; 
         /*
             1 << 31
