@@ -6,24 +6,25 @@ class TextEditor {
     
             *practice*
             i
-
+    
         stack = [practi]
       dequeue = [ce]
      */
 
     Stack<Character> st;
     Deque<Character> deque;
+
     public TextEditor() {
         st = new Stack<>();
         deque = new ArrayDeque<>();
     }
-    
+
     public void addText(String text) {
         for (char ch : text.toCharArray()) {
             st.push(ch);
         }
     }
-    
+
     public int deleteText(int k) {
         int deleted = 0;
         while (k-- > 0 && !st.isEmpty()) {
@@ -32,14 +33,14 @@ class TextEditor {
         }
         return deleted;
     }
-    
+
     public String cursorLeft(int k) {
         while (k-- > 0 && !st.isEmpty()) {
-            deque.offerFirst(st.pop());            
+            deque.offerFirst(st.pop());
         }
         return getLeftString();
     }
-    
+
     public String cursorRight(int k) {
         while (k-- > 0 && !deque.isEmpty()) {
             st.push(deque.pollFirst());
@@ -48,18 +49,13 @@ class TextEditor {
     }
 
     private String getLeftString() {
-        Stack<Character> temp = new Stack<>();
-        int i = 10;
-        while (i-- > 0 && !st.isEmpty()) {
-            temp.push(st.pop());
+        StringBuilder res = new StringBuilder();
+
+        for (int i = Math.max(0, st.size() - 10); i < st.size(); i++) {
+            res.append(st.get(i));
         }
-        String res = "";
-        while (!temp.isEmpty()) {
-            char curr = temp.pop();
-            res += curr;
-            st.push(curr);            
-        }        
-        return res;
+
+        return res.toString();
     }
 }
 
