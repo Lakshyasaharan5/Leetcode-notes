@@ -1,41 +1,51 @@
-class Edge {
-    int to;
-    int weight;
-    public Edge(int to, int weight) {
-        this.to = to;
-        this.weight = weight;
-    }
-}
-
 class Solution {
+    /**
+        2----1---->1
+        \-----1---->3-----1---->4
+
+        dist = [0 1 0 1 2]
+                0 1 2 3 4
+
+        pq = [(4,2)] (node, time so far)
+           (3,1) 
+     */
+    private class Edge {
+        int to;
+        int weight;
+        Edge(int to, int weight) {
+            this.to = to;
+            this.weight = weight;
+        }
+    }
     public int networkDelayTime(int[][] times, int n, int k) {
         Map<Integer, List<Edge>> graph = new HashMap<>();
-        for (int i = 1; i <= n; i++) graph.put(i, new ArrayList<>());
-        for (int[] time : times) {
-            int u = time[0], v = time[1], w = time[2];
-            graph.get(u).add(new Edge(v, w));
+        for (int i = 1; i <= n; i++) {
+            graph.put(i, new ArrayList<>());
         }
-        boolean[] visited = new boolean[n + 1];
-        int[] shortest = new int[n + 1];
-        for (int i = 1; i <= n; i++) shortest[i] = Integer.MAX_VALUE;
-        shortest[k] = 0;
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
-        pq.offer(new int[]{0, k});
+        for (int[] t : times) {
+            graph.get(t[0]).add(new Edge(t[1], t[2]));
+        }
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]); // [node, time so far]
+        int[] dist = new int[n + 1];
+        Arrays.fill(dist, Integer.MAX_VALUE);
+        pq.offer(new int[]{k, 0});        
+        dist[k] = 0;
         while (!pq.isEmpty()) {
-            int[] curr = pq.poll();
-            int u = curr[1], dist = curr[0];
-            if (visited[u]) continue;
-            visited[u] = true;
-            for (Edge edge : graph.get(u)) {
-                int v = edge.to, w = edge.weight;
-                if (shortest[u] + w < shortest[v]) {
-                    shortest[v] = shortest[u] + w;
-                    pq.offer(new int[]{shortest[v], v});
-                }                
+            int[] front = pq.poll();
+            int u = front[0], time_so_far = front[1];
+            for (Edge nb : graph.get(u)) {
+                int v = nb.to;
+                int w = nb.weight;
+                if (time_so_far + w < dist[v]) {
+                    dist[v] = time_so_far + w;
+                    pq.offer(new int[]{v, dist[v]});
+                }
             }
         }
-        int time = -1;
-        for (int i = 1; i <= n; i++) time = Math.max(time, shortest[i]);
-        return time == Integer.MAX_VALUE ? -1 : time;
+        int maxTime = 0;
+        for (int i = 1; i <= n; i++) {
+            maxTime = Math.max(maxTime, dist[i]);
+        }
+        return maxTime == Integer.MAX_VALUE ? -1 : maxTime;
     }
 }
